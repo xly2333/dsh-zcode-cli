@@ -40,3 +40,17 @@
   wait-and-retry with its own counter now backs off 3s/8s/15s/25s/40s
   (~91s total) before re-sending on the same CLI session; the outer policy
   retries remain as the last-resort fallback.
+
+- lib/zcode/app-server.js, lib/provider/zcode.js, lib/session/store.js,
+  lib/zcode/process.js, lib/bootstrap-env.js, lib/index.js (cache & plugin
+  disposal lifecycle + wire-log hardening + bootstrap discovery):
+  1. Replace module-global app-server cache with instance-scoped `AppServerPool`
+     and provider `dispose()` (`lifetime` AbortController + `oneShotRuns`
+     tracking + `KILL_GRACE_MS = 3000` graceful process-tree teardown +
+     abort-aware `sessions.acquire(conversationId, lifetime)`).
+  2. Restrict opt-in `ZCODE_WIRE_LOG=1` to bounded inbound protocol metadata
+     validated against `KNOWN_WIRE_METHODS`, preventing prompts or runtime
+     credentials in outbound frames from ever touching disk.
+  3. Decode Windows registry and candidate install roots across code pages to
+     reliably discover non-ASCII ZCode installations and refresh stale
+     desktop-managed runtime snapshots; covered by 24 unit tests in `tests/`.

@@ -157,6 +157,7 @@ export interface ZcodeAdapterDeps {
      * project).
      */
     readonly resolveWorkspaceRoot?: ((conversationId: string | undefined) => Promise<string | undefined>) | undefined;
+    readonly resolveAttachmentHostPath?: (ref: { readonly attachmentId?: string }) => string | undefined;
     /**
      * Read the settings card's live choice, once per turn.
      *
@@ -214,7 +215,16 @@ export declare class ZcodeAdapter extends LlmAdapter {
     private readonly resolveWorkspaceRoot;
     private readonly getSelection;
     private readonly resolveMcpBridge;
+    private readonly appServers;
+    private readonly lifetime;
+    private readonly oneShotRuns;
+    private readonly resolveAttachmentHostPath;
+    private trackOneShot;
+    private freeTurnChains;
+    private enqueueFreeTurn;
+    private imageInputMode;
     constructor(config: Config, deps: ZcodeAdapterDeps);
+    dispose(): Promise<void>;
     /** The retry policy captured with this route. */
     providerInfo(provider: string): LlmProviderInfo;
     providerRetryPolicy(_provider: string): ResolvedRetryPolicy;

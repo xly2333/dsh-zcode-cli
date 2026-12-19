@@ -45,6 +45,15 @@ export type ZcodeEnv = Readonly<Record<string, string | undefined>>;
 /** Names of the contract entries that are absent or blank in `env`. */
 export declare function missingEnvKeys(env: ZcodeEnv): string[];
 /**
+ * Whether a present contract value follows the rule this host derives it by.
+ *
+ * @param name - contract entry name.
+ * @param value - the entry's trimmed value.
+ * @param env - the environment the entry was read from.
+ * @returns `true` when the value follows the rule for its entry.
+ */
+export declare function matchesEnvContract(name: string, value: string, env?: ZcodeEnv): boolean;
+/**
  * Fail-closed environment check.
  *
  * @param env - the environment the child will inherit.

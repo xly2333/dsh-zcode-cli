@@ -106,6 +106,27 @@ export interface ZcodeAppServerSettings {
  * `ZCODE_UNKNOWN` (JSON-RPC error reply). A `planToken()` credential error is
  * re-thrown untouched — its own code, never wrapped.
  */
+/**
+ * One adapter generation owns the children, leases and work admitted under it.
+ *
+ * `dispose()` aborts every admitted turn, closes every child, and resolves once
+ * the OS has closed them (or after a bounded wait when a survivor keeps a pipe
+ * open). Later turns are rejected with `ABORTED`; repeated calls share one
+ * teardown.
+ */
+export declare class AppServerPool {
+    private readonly idle;
+    private readonly locks;
+    private readonly active;
+    private readonly closing;
+    private disposed;
+    private disposal;
+    private takeIdle;
+    private cacheIdle;
+    private closeSession;
+    runTurn(deps: ZcodeAppServerDeps, account: { readonly updateParams: unknown }, request: ZcodeAppServerTurnRequest): Promise<ZcodeAppServerTurnResult>;
+    dispose(): Promise<void>;
+}
 export declare function runZcodeAppServerTurn(deps: ZcodeAppServerDeps, account: {
     readonly updateParams: unknown;
 }, request: ZcodeAppServerTurnRequest): Promise<ZcodeAppServerTurnResult>;
@@ -115,5 +136,5 @@ export declare function runZcodeAppServerTurn(deps: ZcodeAppServerDeps, account:
  */
 export declare function probeZcodeAppServerSettings(deps: ZcodeAppServerDeps, account: {
     readonly updateParams: unknown;
-}): Promise<ZcodeAppServerSettings>;
+}, signal?: AbortSignal): Promise<ZcodeAppServerSettings>;
 //# sourceMappingURL=app-server.d.ts.map

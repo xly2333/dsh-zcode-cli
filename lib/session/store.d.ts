@@ -92,7 +92,7 @@ export declare class SessionRegistry {
      * runtime supplies no session id).
      * @returns release function; call it exactly once, in `finally`.
      */
-    acquire(conversationId: string): Promise<() => void>;
+    acquire(conversationId: string, lifetime?: AbortSignal): Promise<() => void>;
     /** Number of conversations currently holding or waiting for a lock. */
     get pendingLocks(): number;
     private isExpired;
